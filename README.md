@@ -172,8 +172,8 @@ Then add its steps to `cucumber.js`, after those of webship-js, as in [From noth
 The pack depends on [pdf-lib](https://github.com/Hopding/pdf-lib) (MIT) to read the downloaded PDF.
 
 The pack shares no phrase with webship-js, and loads beside the visual comparison pack (`@webship-js/diffy-steps`).
-Packs for other systems use some of the same words (`I open the settings`, `I search the tools for "…"`): a project
-that tests two systems loads each pack in a profile of its own.
+Three packs for other systems use some of the same words (`I open the settings`, `the file list should show "…"`,
+`I switch to the "…" view`): a project that tests two systems loads each pack in a profile of its own.
 
 In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the
 [`@webship.co/workspace-stirling-pdf`](https://github.com/webship/workspace-stirling-pdf) plugin builds the site and
