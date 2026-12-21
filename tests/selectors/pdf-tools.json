@@ -1,0 +1,13 @@
+{
+  "description": "Named selectors of the PDF tools steps (@webship-js/stirling-pdf-steps). A project sets its own in worldParameters.selectors.css under the same names; the steps read these only where the app names nothing a person reads.",
+  "css": {
+    "tool panel": "[data-sidebar=\"tool-panel\"]",
+    "file input": "[data-testid=\"file-input\"]",
+    "file list": ".file-sidebar-scroll",
+    "file list name": ".file-sidebar-file-name",
+    "file card": "[data-testid=\"file-thumbnail\"]",
+    "segment label": ".mantine-SegmentedControl-label",
+    "run button": "[data-tour=\"run-button\"]",
+    "review": "[data-testid=\"review-panel-container\"]"
+  }
+}
