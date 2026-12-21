@@ -1,0 +1,81 @@
+{
+  "name": "@webship-js/stirling-pdf-steps",
+  "version": "2.0.0",
+  "description": "Cucumber step definitions for the web PDF toolkit Stirling-PDF, a pack for webship-js (Playwright and Cucumber): the tools list and its search, choosing a tool, adding PDF files, the files of the workbench, a tool's options (split method and pages, rotation angle, compression level, merge order), running a tool and waiting for its result, downloading the result and checking the PDF that comes back (pages, rotation, size), the settings, and the server's own API, all waited on through the app's own signals. The suite keeps nothing on the server.",
+  "main": "tests/step-definitions/pdf-helpers.js",
+  "files": [
+    "tests/step-definitions/",
+    "tests/features/",
+    "tests/selectors/",
+    "tests/assets/",
+    "site/",
+    "assets/logo.svg",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "cucumber-js --config cucumber.js",
+    "test:dry": "cucumber-js --config cucumber.js --dry-run",
+    "test:examples": "node tests/check-examples.js",
+    "test:paths": "node tests/check-paths.js",
+    "test:must-fail": "node tests/check-must-fail.js",
+    "fixtures": "node site/make-fixtures.js",
+    "test:chromium": "BROWSER=chromium cucumber-js --config cucumber.js",
+    "test:firefox": "BROWSER=firefox cucumber-js --config cucumber.js",
+    "test:webkit": "BROWSER=webkit cucumber-js --config cucumber.js",
+    "test:headed": "HEADLESS=false cucumber-js --config cucumber.js",
+    "generate-reports": "generate-reports",
+    "test:fast": "SLOW_MO=0 cucumber-js --config cucumber.js"
+  },
+  "keywords": [
+    "webship-js",
+    "stirling-pdf",
+    "pdf",
+    "pdf-tools",
+    "merge",
+    "split",
+    "rotate",
+    "compress",
+    "cucumber",
+    "cucumber-js",
+    "playwright",
+    "bdd",
+    "gherkin",
+    "step-definitions",
+    "e2e-testing"
+  ],
+  "author": "Webship.co",
+  "funding": {
+    "type": "individual",
+    "url": "https://webship.co/sponsor"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webship/stirling-pdf-steps.git"
+  },
+  "bugs": {
+    "url": "https://github.com/webship/stirling-pdf-steps/issues"
+  },
+  "homepage": "https://github.com/webship/stirling-pdf-steps#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">= 24.0"
+  },
+  "dependencies": {
+    "pdf-lib": "^1.17.1"
+  },
+  "peerDependencies": {
+    "webship-js": "^2.0.22"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.0",
+    "webship-js": "^2.0.22"
+  },
+  "overrides": {
+    "@cucumber/cucumber": "^12"
+  }
+}

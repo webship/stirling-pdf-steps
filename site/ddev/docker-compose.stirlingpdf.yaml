@@ -1,0 +1,36 @@
+# The PDF toolkit as a service of the DDEV project, written by the build script into
+# .ddev/docker-compose.stirlingpdf.yaml with its image in place of @APP_IMAGE@ and the cap in place of @MEMORY_LIMIT@.
+#
+#   stirlingpdf  the app from its official ultra-lite image (one Java process serving the web app and its API on port
+#                8080, the project's network only; the web container's nginx sends the project's address to it). That
+#                image is built without the additional (proprietary) features, so it has no login, no accounts and no
+#                server-side file storage: added files stay in the browser, and the server keeps a run's files only
+#                while it runs. Analytics, the update check and the URL-to-PDF tool are off. Its settings live in a
+#                volume of the project, removed with the project. The Java heap follows the memory cap.
+services:
+  stirlingpdf:
+    image: @APP_IMAGE@
+    container_name: ddev-${DDEV_SITENAME}-stirlingpdf
+    restart: "no"
+    environment:
+      SECURITY_ENABLELOGIN: "false"
+      DISABLE_ADDITIONAL_FEATURES: "true"
+      SYSTEM_ENABLEANALYTICS: "false"
+      SYSTEM_ENABLEPOSTHOG: "false"
+      SYSTEM_ENABLESCARF: "false"
+      SYSTEM_SHOWUPDATE: "false"
+      SYSTEM_ENABLEURLTOPDF: "false"
+      SYSTEM_DEFAULTLOCALE: "en-US"
+      SYSTEM_MAXFILESIZE: "50"
+      LANGS: "en_GB,en_US"
+    expose:
+      - "8080"
+    mem_limit: @MEMORY_LIMIT@
+    memswap_limit: @MEMORY_LIMIT@
+    labels:
+      com.ddev.site-name: ${DDEV_SITENAME}
+      com.ddev.approot: ${DDEV_APPROOT}
+    volumes:
+      - app-configs:/configs
+volumes:
+  app-configs:
